@@ -3,7 +3,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: clamp(220px, 34vw, 320px);
+  /* Reducido: De un máximo de 420px a un máximo de 280px para contener bien el texto */
+  width: clamp(200px, 30vw, 280px); 
   overflow: hidden;
 }
 
@@ -15,11 +16,17 @@
   margin: 0;
   padding: 0;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.65rem, 4.2vw, 2.55rem);
-  font-weight: 600;
+  
+  /* AJUSTE: Tamaño más pequeño y controlado para que mantenga la elegancia */
+  font-size: clamp(1.4rem, 3.8vw, 2.1rem); 
+  
+  font-weight: 700; 
   letter-spacing: 0.26em;
   margin-right: -0.26em;
-  color: #39a8a6;
+  
+  /* Mantenemos el blanco puro */
+  color: #ffffff; 
+  
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -27,7 +34,9 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: geometricPrecision;
-  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9), 0 2px 16px rgba(255, 255, 255, 0.5);
+  
+  /* Sombra suave para que el blanco resalte sobre el fondo de cristal */
+  text-shadow: 0 3px 10px rgba(10, 20, 22, 0.6), 0 1px 3px rgba(57, 168, 166, 0.3);
 }
 
 .brand-letter {

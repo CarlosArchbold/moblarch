@@ -1,9 +1,12 @@
+/* src/components/AnimatedBackground.css */
+
 .animated-background {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: #e8f4f3;
+  /* Fondo oscuro base para que ensamble con la imagen de Copilot */
+  background: #0a1416; 
 }
 
 .background-base {
@@ -11,13 +14,13 @@
   inset: 0;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(240, 250, 249, 0.1) 50%,
-    rgba(220, 238, 237, 0.2) 100%
+    rgba(10, 20, 22, 0.2) 0%,
+    rgba(13, 31, 34, 0.1) 50%,
+    rgba(10, 20, 22, 0.4) 100%
   );
 }
 
-/* Imagen de fondo — más visible */
+/* Contenedor de la foto animada */
 .background-photo-wrap {
   position: absolute;
   inset: -4%;
@@ -27,24 +30,25 @@
 .background-photo {
   width: 100%;
   height: 100%;
-  background-image: url('/bg-inmobiliario.png');
-  background-size: cover;
+  background-image: url('/bg-premium.png');
+  background-size: 100% 100%; /* CAMBIO: Forza a que la imagen se muestre completa en el contenedor sin recortar los lados */
   background-position: center center;
   background-repeat: no-repeat;
-  opacity: 0.96;
-  filter: blur(2px) saturate(1.1) brightness(1.04);
-  transform: scale(1.04);
+  opacity: 0.92;               /* AUMENTADO: Antes estaba en 0.75; ahora recupera el color y realismo original */
+  filter: blur(0px) saturate(1.15) brightness(1.02); /* CALIBRADO: Cero blur, aumenta saturación y vida */
+  transform: scale(1.02);      /* REDUCIDO: Evita que el zoom se coma los detalles de los rascacielos y plantas */
 }
 
-/* Tinte suave para armonizar con la marca */
+/* Filtro de tinte sutil turquesa */
 .background-tint {
   position: absolute;
   inset: 0;
+  /* Reducimos el gradiente blanco para que no "lave" el contraste oscuro del cristal */
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(230, 245, 244, 0.08) 40%,
-    rgba(210, 235, 233, 0.1) 100%
+    rgba(57, 168, 166, 0.02) 0%,
+    transparent 60%,
+    rgba(10, 20, 22, 0.2) 100%
   );
   pointer-events: none;
 }
@@ -56,155 +60,122 @@
   height: 160%;
   background: conic-gradient(
     from 200deg at 50% 50%,
-    rgba(255, 255, 255, 0.35) 0deg,
-    rgba(220, 238, 237, 0.15) 80deg,
-    rgba(180, 220, 218, 0.12) 160deg,
-    rgba(255, 255, 255, 0.3) 240deg,
-    rgba(210, 232, 230, 0.1) 320deg,
-    rgba(255, 255, 255, 0.35) 360deg
+    rgba(57, 168, 166, 0.12) 0deg,
+    transparent 120deg,
+    rgba(255, 255, 255, 0.04) 240deg,
+    rgba(57, 168, 166, 0.08) 360deg
   );
   filter: blur(80px);
   animation: conicSpin 30s linear infinite;
-  opacity: 0.22;
+  opacity: 0.4;
 }
 
 @keyframes conicSpin {
-  from {
-    transform: rotate(0deg) scale(1);
-  }
-  to {
-    transform: rotate(360deg) scale(1.05);
-  }
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.05); }
 }
 
+/* MOTOR DE HUMO AVANZADO (Framer Motion Blobs) */
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  will-change: transform;
+  /* CALIBRACIÓN CRUCIAL: Bajamos de 140px a 75px para darle cuerpo, presencia y textura al humo */
+  filter: blur(75px); 
+  will-change: transform, opacity;
+  mix-blend-mode: screen; 
+  pointer-events: none;
 }
 
-/* Spotlight circular — se funde con la imagen */
+/* Humo Blanco Principal */
+.blob-white {
+  width: 50vw;
+  height: 45vh;
+  top: 15%;
+  left: 10%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 75%);
+}
+
+/* Humo Blanco Secundario */
+.blob-white-soft {
+  width: 45vw;
+  height: 45vh;
+  bottom: 15%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 75%);
+}
+
+/* Humo Turquesa Corporativo Superior */
+.blob-teal-edge {
+  width: 45vw;
+  height: 45vh;
+  top: 10%;
+  right: 15%;
+  background: radial-gradient(circle, rgba(57, 168, 166, 0.45) 0%, transparent 75%);
+}
+
+/* Humo Turquesa Inferior */
+.blob-teal-edge-bottom {
+  width: 48vw;
+  height: 40vh;
+  bottom: 15%;
+  left: 15%;
+  background: radial-gradient(circle, rgba(57, 168, 166, 0.38) 0%, transparent 75%);
+}
+
+/* Iluminación central suave que abraza al Logo */
 .background-overlay-round {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(720px, 82vw);
-  height: min(720px, 82vw);
+  width: min(600px, 75vw);
+  height: min(600px, 75vw);
   transform: translate(-50%, -58%);
   border-radius: 50%;
+  /* Bajamos la intensidad del resplandor central para que la foto se vea nítida detrás del logo */
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.48) 28%,
-    rgba(255, 255, 255, 0.28) 48%,
-    rgba(255, 255, 255, 0.12) 65%,
-    rgba(255, 255, 255, 0.04) 82%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(57, 168, 166, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
+    transparent 100%
   );
-  filter: blur(48px);
+  filter: blur(50px);
   pointer-events: none;
   z-index: 1;
+  mix-blend-mode: screen;
 }
 
-.blob-white {
-  width: 50vw;
-  height: 50vw;
-  top: -15%;
-  left: -10%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.25) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-}
-
-.blob-white-soft {
-  width: 45vw;
-  height: 45vw;
-  bottom: -8%;
-  right: -8%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0) 72%
-  );
-}
-
-.blob-teal-edge {
-  width: 45vw;
-  height: 45vw;
-  top: -5%;
-  right: -12%;
-  background: radial-gradient(
-    circle,
-    rgba(180, 220, 218, 0.22) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-}
-
-.blob-teal-edge-bottom {
-  width: 42vw;
-  height: 42vw;
-  bottom: -8%;
-  left: -8%;
-  background: radial-gradient(
-    circle,
-    rgba(170, 215, 213, 0.2) 0%,
-    rgba(255, 255, 255, 0) 72%
-  );
-}
-
-/* Refuerzo muy suave — sin borde visible */
 .background-overlay-center {
   position: absolute;
   inset: 0;
   background: radial-gradient(
     circle min(340px, 38vw) at 50% 38%,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.1) 45%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 100%
   );
   pointer-events: none;
   z-index: 2;
 }
 
+/* Viñeta de sombra inferior para resguardar la nitidez de tus botones */
 .background-overlay-edges {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      ellipse 35% 30% at 0% 0%,
-      rgba(200, 230, 228, 0.15) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 35% 30% at 100% 0%,
-      rgba(190, 225, 223, 0.12) 0%,
-      transparent 70%
-    );
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 50%,
+    rgba(10, 20, 22, 0.7) 100%
+  );
   pointer-events: none;
 }
 
 @media (max-width: 768px) {
   .background-photo {
-    opacity: 0.9;
-    filter: blur(3px) saturate(1.08) brightness(1.04);
+    opacity: 0.7;
   }
-
   .background-overlay-round {
-    width: min(480px, 92vw);
-    height: min(480px, 92vw);
-    transform: translate(-50%, -55%);
-    filter: blur(40px);
-  }
-
-  .background-overlay-center {
-    background: radial-gradient(
-      circle min(260px, 48vw) at 50% 36%,
-      rgba(255, 255, 255, 0.32) 0%,
-      rgba(255, 255, 255, 0.1) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
+    width: min(400px, 85vw);
+    height: min(400px, 85vw);
+    filter: blur(50px);
   }
 }
