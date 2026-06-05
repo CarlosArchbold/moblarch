@@ -1,0 +1,27 @@
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-brand-float {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.hero-brand > * {
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-brand {
+    transform: none !important;
+  }
+}

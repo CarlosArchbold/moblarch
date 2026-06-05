@@ -1,0 +1,68 @@
+.logo-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(220px, 34vw, 320px);
+  margin-bottom: 4px;
+  overflow: hidden;
+}
+
+.logo-glow {
+  position: absolute;
+  width: 78%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(59, 168, 166, 0.38) 0%,
+    rgba(59, 168, 166, 0.12) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.logo-shine {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 35%;
+  height: 84%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 48%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: soft-light;
+}
+
+.logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  object-position: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 8px 24px rgba(54, 169, 163, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-glow,
+  .logo-shine {
+    display: none;
+  }
+
+  .logo-img {
+    filter: none;
+  }
+}
